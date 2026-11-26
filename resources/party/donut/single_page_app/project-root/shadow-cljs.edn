@@ -26,8 +26,7 @@
            {:preloads        [day8.re-frame-10x.preload
                               devtools.preload]
             :hud             #{:errors}
-            :reload-strategy :full
-            :ignore-warnings true}}
+            :reload-strategy :full}}
 
           ;; production build, used by `npm run release` (the :dev build
           ;; pins :optimizations :none and can't be released)
