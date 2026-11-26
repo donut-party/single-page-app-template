@@ -11,19 +11,19 @@
          org.clojure/clojure               {:mvn/version "1.12.4"}
          org.xerial/sqlite-jdbc            {:mvn/version "3.36.0.3"}
 
-         party.donut/compose              {:mvn/version "0.0.31"}
-         party.donut/datapotato           {:mvn/version "1.0.467"}
-         party.donut/datapotato-next-jdbc {:mvn/version "1.0.467"}
-         party.donut/endpoint             {:mvn/version "0.0.44"}
-         party.donut/endpoint-test        {:mvn/version "0.0.33"}
-         party.donut/generate             {:mvn/version "1.0.77"}
-         party.donut/generators           {:mvn/version "0.0.50"}
-         party.donut/sugar                {:mvn/version "0.0.23"}
-         party.donut/system               {:mvn/version "1.0.259"}
+         party.donut/compose              {:mvn/version "0.0.33"}
+         party.donut/datapotato           {:mvn/version "1.0.474"}
+         party.donut/datapotato-next-jdbc {:mvn/version "1.0.474"}
+         party.donut/endpoint             {:mvn/version "0.0.46"}
+         party.donut/endpoint-test        {:mvn/version "0.0.35"}
+         party.donut/generate             {:mvn/version "1.0.81"}
+         party.donut/generators           {:mvn/version "0.0.53"}
+         party.donut/sugar                {:mvn/version "0.0.26"}
+         party.donut/system               {:mvn/version "1.0.262"}
 
          ;; one-JVM dev runner and release build; shares the backend routes
          ;; with the frontend in memory (donut.bakery.registry, donut.bakery.inject)
-         party.donut/bakery {:mvn/version "1.0.6"}
+         party.donut/bakery {:mvn/version "1.0.7"}
 
          ring/ring {:mvn/version "1.12.2"}
 
@@ -66,7 +66,7 @@
 
   :cljs
   {:extra-deps {binaryage/devtools                              {:mvn/version "1.0.7"}
-                party.donut/frontend                            {:mvn/version "0.0.292"}
+                party.donut/frontend                            {:mvn/version "0.0.294"}
                 org.clojure/clojurescript                       {:mvn/version "1.11.132"}
                 com.google.javascript/closure-compiler-unshaded {:mvn/version "v20240317"}
                 day8.re-frame/tracing                           {:mvn/version "0.6.2"}
