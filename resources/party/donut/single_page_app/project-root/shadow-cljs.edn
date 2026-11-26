@@ -1,5 +1,5 @@
 ;; shadow-cljs configuration
-{:deps           {:aliases [:cljs :dev :framework-dev]}
+{:deps           {:aliases [:cljs :dev]}
  :dev-http       {3000 {:roots     ["resources/public" "frontend-target/dev/public"]
                         :proxy-url "http://localhost:3010"
                         :push-state/headers {"Cross-Origin-Opener-Policy" "same-origin-allow-popups"}}}
