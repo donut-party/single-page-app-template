@@ -21,11 +21,27 @@
          party.donut/sugar                {:mvn/version "0.0.23"}
          party.donut/system               {:mvn/version "1.0.259"}
 
+         ;; one-JVM dev runner and release build; shares the backend routes
+         ;; with the frontend in memory (donut.bakery.registry, donut.bakery.inject)
+         party.donut/bakery {:mvn/version "1.0.6"}
+
          ring/ring {:mvn/version "1.12.2"}
 
          com.taoensso/telemere       {:mvn/version "1.2.1"}
          com.taoensso/telemere-slf4j {:mvn/version "1.2.1"}
          }
+
+ ;; what `npm run dev` (clojure -M:dev:cljs:bakery) starts next to the
+ ;; backend and nREPL. Pass names or globs to pick others, e.g.
+ ;; `clojure -M:dev:cljs:bakery '*:watch'`. Delete an entry to stop
+ ;; running it (tailwind included).
+ :donut/scripts
+ {:default ["dev" "tailwind:watch"]
+  :scripts {"dev"            {:shadow-build :dev}
+            "tailwind:watch" {:cmd ["npx" "tailwindcss"
+                                    "-i" "./src/css/tailwind.css"
+                                    "-o" "./resources/public/css/main.css"
+                                    "--watch"]}}}
 
  :aliases
  {:dev
@@ -34,6 +50,19 @@
                  org.clojure/tools.namespace {:mvn/version "1.1.0"}
                  ring/ring-mock              {:mvn/version "0.4.0"}}
    :extra-paths ["dev/src" "test"]}
+
+  ;; local development in one JVM: backend system, nREPL, embedded
+  ;; shadow-cljs and the :donut/scripts above. Use with :dev and :cljs:
+  ;; clojure -M:dev:cljs:bakery
+  :bakery
+  {:main-opts ["-m" "donut.bakery.dev"]}
+
+  ;; production cljs build with the backend routes baked in. Use with :cljs:
+  ;; clojure -X:cljs:release
+  :release
+  {:exec-fn   donut.bakery.release/release
+   :exec-args {:system-ns "{{top/ns}}.{{main/ns}}.backend.system"
+               :builds    [:app]}}
 
   :cljs
   {:extra-deps {binaryage/devtools                              {:mvn/version "1.0.7"}

@@ -26,7 +26,11 @@
       (restart* path))))
 
 (def watcher
-  (beholder/watch (restart *ns*) "src" "resources" "dev/src" "test"))
+  ;; under `npm run dev`, donut.bakery.dev owns the only watcher (it also
+  ;; recompiles the cljs that uses the backend's routes); a REPL started any
+  ;; other way restarts the system on file changes here
+  (when-not (System/getProperty "donut.bakery.dev")
+    (beholder/watch (restart *ns*) "src" "resources" "dev/src" "test")))
 
 (comment
   (beholder/stop watcher))

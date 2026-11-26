@@ -1,10 +1,10 @@
 (ns {{top/ns}}.{{main/ns}}.frontend.core
   (:require
+   [donut.bakery.inject :as inject]
    [donut.frontend.config :as dconf]
    [donut.frontend.core.flow :as dcf]
    [donut.frontend.core.utils :as dcu]
    [donut.frontend.nav.flow :as dnf]
-   [donut.generated.endpoint-routes :as endpoint-routes]
    [{{top/ns}}.{{main/ns}}.frontend.app :as app]
    [{{top/ns}}.{{main/ns}}.frontend.frontend-routes :as frontend-routes]
    [{{top/ns}}.{{main/ns}}.frontend.subs] ;; load subs
@@ -13,13 +13,18 @@
    [re-frame.core :as rf]
    [reagent.dom :as rdom]))
 
+;; the backend's routes, read from the backend system's route registry at
+;; compile time (shadow-cljs runs in the backend's JVM). After a backend
+;; restart, `npm run dev` recompiles this namespace with the fresh routes.
+(def endpoint-routes (inject/backend-routes))
+
 (defmethod ds/named-system :frontend
   [_]
   (meta-merge/meta-merge
    dconf/default-config
    {::ds/defs
     {:donut.frontend
-     {:sync-router     #::ds{:config {:routes endpoint-routes/routes}}
+     {:sync-router     #::ds{:config {:routes endpoint-routes}}
       :frontend-router #::ds{:config {:routes frontend-routes/routes}}}}}))
 
 (defmethod ds/named-system :frontend-dev

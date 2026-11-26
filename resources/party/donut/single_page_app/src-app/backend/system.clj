@@ -2,9 +2,9 @@
   (:require
    [aero.core :as aero]
    [clojure.java.io :as io]
+   [donut.bakery.registry :as dbr]
    [donut.endpoint.middleware :as dem]
    [donut.endpoint.route-group :as derg]
-   [donut.endpoint.route-writer :as derw]
    [donut.endpoint.router :as der]
    [donut.endpoint.test.harness :as deth]
    [{{top/ns}}.{{main/ns}}.backend.endpoint-routes :as endpoint-routes]
@@ -72,8 +72,10 @@
                      :migration-dir "migrations"}}
       (ds/ref [:env :profile-name]))}
 
+    ;; publishes the resolved routes in memory on every start; the frontend
+    ;; reads them at cljs compile time with donut.bakery.inject/backend-routes
     :background
-    {:route-writer derw/RouteWriterComponent}}
+    {:route-registry dbr/RouteRegistryComponent}}
    
 
    ::ds/plugins [deth/test-harness-plugin]})
