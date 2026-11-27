@@ -17,7 +17,7 @@
          party.donut/endpoint             {:mvn/version "0.0.47"}
          party.donut/endpoint-test        {:mvn/version "0.0.37"}
          party.donut/generate             {:mvn/version "1.0.81"}
-         party.donut/generators           {:mvn/version "0.0.54"}
+         party.donut/generators           {:mvn/version "0.0.55"}
          party.donut/sugar                {:mvn/version "0.0.26"}
          party.donut/system               {:mvn/version "1.0.262"}
 
