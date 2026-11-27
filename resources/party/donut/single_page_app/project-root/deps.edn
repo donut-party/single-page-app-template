@@ -23,7 +23,7 @@
 
          ;; one-JVM dev runner and release build; shares the backend routes
          ;; with the frontend in memory (donut.bakery.registry, donut.bakery.inject)
-         party.donut/bakery {:mvn/version "1.0.7"}
+         party.donut/bakery {:mvn/version "1.0.8"}
 
          ring/ring {:mvn/version "1.12.2"}
 
