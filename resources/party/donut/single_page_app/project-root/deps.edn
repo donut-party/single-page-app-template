@@ -15,7 +15,7 @@
          party.donut/datapotato           {:mvn/version "1.0.474"}
          party.donut/datapotato-next-jdbc {:mvn/version "1.0.474"}
          party.donut/endpoint             {:mvn/version "0.0.46"}
-         party.donut/endpoint-test        {:mvn/version "0.0.35"}
+         party.donut/endpoint-test        {:mvn/version "0.0.36"}
          party.donut/generate             {:mvn/version "1.0.81"}
          party.donut/generators           {:mvn/version "0.0.54"}
          party.donut/sugar                {:mvn/version "0.0.26"}
